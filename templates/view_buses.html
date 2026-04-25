@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Buses</title>
+</head>
+<body>
+
+<h1>Bus List</h1>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Bus Number</th>
+        <th>Driver Name</th>
+    </tr>
+
+    {% for bus in buses %}
+    <tr>
+        <td>{{ bus.id }}</td>
+        <td>{{ bus.bus_number }}</td>
+        <td>{{ bus.driver_name }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Bus</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Tracking Bus {{ bus_id }}</h1>
+
+<div id="map"></div>
+
+<script>
+var lat = {{ location.latitude }};
+var lng = {{ location.longitude }};
+
+var map = L.map('map').setView([lat, lng], 15);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+}).addTo(map);
+
+L.marker([lat, lng]).addTo(map)
+.bindPopup("Bus {{ bus_id }}")
+.openPopup();
+
+setTimeout(function(){
+    location.reload();
+}, 5000);
+</script>
+
+</body>
+</html>
